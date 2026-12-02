@@ -1,0 +1,21 @@
+[Unit]
+Descripton = ROS 2 launch del sistema robótico
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=UDITO
+Group=UDITO
+Environment="DEVICE_ID=MINI_PC"
+Environment="UDITO_ROOT=/home/udito/src/cognitive-robotics-core"
+Environment="DEVICE_PATH=${UDITO_ROOT}/03_ADAPTERS/UDITO_ROBOT_SOCIAL/devices/MiniPC"
+#ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source ${UDITO_ROOT}/05_ROS2/ros2_ws/install/setup.bash && ros2 launch udito.launch.py'
+ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source ${UDITO_ROOT}/05_ROS2/ros2_ws/install/setup.bash && ${UDITO_ROOT}/UDITO'
+EnvironmentFile= [DEVICE_PATH]/.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+

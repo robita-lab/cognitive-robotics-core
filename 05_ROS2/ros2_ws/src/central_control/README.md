@@ -1,6 +1,6 @@
 # Arquitectura híbrida - UDITO · Proyecto `central_control` (C.C.)
 
-> **Arquitectura híbrida** = evolución del modelo 3T acordada en el consenso de ROBITA-lab (D14).
+> **Arquitectura híbrida** = evolución del modelo 3T acordada en el consenso de UDITO-lab (D14).
 > Conserva la separación deliberativa / ejecutiva / reactiva y añade **habilidades** con contrato
 > uniforme, un **ejecutivo en Behavior Tree** (py_trees, fase F2) y **cuatro planos transversales**
 > (seguridad, modelo del mundo, modos y salud, observabilidad).
@@ -57,12 +57,12 @@ Ejemplo: `ros2 launch central_control udito_voice.launch.py whisper:=tiny mic:=f
 
 | Variable | Para qué |
 |----------|----------|
-| `ROBITA_AUDIO_INPUT` · `ROBITA_AUDIO_OUTPUT` | Micrófono y altavoz (los guarda la pantalla de audio) |
-| `ROBITA_AUDIO_VOLUME` | Volumen de la voz (0–100) |
+| `UDITO_AUDIO_INPUT` · `UDITO_AUDIO_OUTPUT` | Micrófono y altavoz (los guarda la pantalla de audio) |
+| `UDITO_AUDIO_VOLUME` | Volumen de la voz (0–100) |
 | `UDITO_INTENTS` | Otro catálogo de órdenes en vez de `config/intents.yaml` |
-| `ROBITA_TTS_CONFIG` | Configuración de la voz (Piper) |
-| `ROBITA_RAG_CONFIG` · `HF_HOME` | RAG y carpeta de modelos |
-| `ROBITA_ROOT` | Raíz del repo (por defecto `/opt/cognitive-robotics-core`) |
+| `UDITO_TTS_CONFIG` | Configuración de la voz (Piper) |
+| `UDITO_RAG_CONFIG` · `HF_HOME` | RAG y carpeta de modelos |
+| `UDITO_ROOT` | Raíz del repo (por defecto `/opt/cognitive-robotics-core`) |
 
 Pantalla de audio: `./scripts/udito/audio.sh`.
 
@@ -110,7 +110,7 @@ módulos de voz, rostro y audio desde `01_SERVICES/voice-face-engine/`.
 
 ## Contrato de topics (módulo 1)
 
-Hoy son `std_msgs` con JSON. En la fase F1 pasan a mensajes tipados de `robita_interfaces`
+Hoy son `std_msgs` con JSON. En la fase F1 pasan a mensajes tipados de `UDITO_interfaces`
 (`Utterance`, `TurnTrace` y la acción `Think`), según el consenso (D2, D3).
 
 | Topic | Tipo | De → A |

@@ -48,10 +48,10 @@ echo "==> Modelo custom «udito»"
 if compgen -G "$MODELS/udito*.onnx" >/dev/null; then
   ls -la "$MODELS"/udito*.onnx 2>/dev/null || true
   echo "Modelo udito encontrado."
-elif [[ -n "${ROBITA_WAKEWORD_MODEL:-}" && -f "${ROBITA_WAKEWORD_MODEL}" ]]; then
-  echo "Usando ROBITA_WAKEWORD_MODEL=$ROBITA_WAKEWORD_MODEL"
+elif [[ -n "${UDITO_WAKEWORD_MODEL:-}" && -f "${UDITO_WAKEWORD_MODEL}" ]]; then
+  echo "Usando UDITO_WAKEWORD_MODEL=$UDITO_WAKEWORD_MODEL"
 else
-  echo "Sin udito.onnx — usa ROBITA_WAKEWORD_MODEL=.../hey_jarvis_v0.1.onnx en .env (demo)"
+  echo "Sin udito.onnx — usa UDITO_WAKEWORD_MODEL=.../hey_jarvis_v0.1.onnx en .env (demo)"
 fi
 
 echo ""

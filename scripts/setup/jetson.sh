@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
 
-echo "==> Robita-Lab — setup Jetson offline"
+echo "==> UDITO-Lab — setup Jetson offline"
 echo "    Ruta: $ROOT"
 
 if ! command -v python3 >/dev/null; then
@@ -42,7 +42,7 @@ if [[ ! -f "$ROOT/.env" ]]; then
   {
     echo ""
     echo "# --- Jetson offline (generado por setup-jetson-offline.sh) ---"
-    echo "ROBITA_RAG_CONFIG=$ROOT/01_SERVICES/rag-engine/config/rag_config.jetson.json"
+    echo "UDITO_RAG_CONFIG=$ROOT/01_SERVICES/rag-engine/config/rag_config.jetson.json"
     echo "HF_HOME=$ROOT/data/huggingface"
     echo "CUDA_VISIBLE_DEVICES="
   } >> "$ROOT/.env"
@@ -59,5 +59,5 @@ echo "=========================================="
 echo "Siguiente (con internet):"
 echo "  ./scripts/setup/models-download.sh"
 echo ""
-echo "Luego edita .env (ROBITA_AUDIO_INPUT / ROBITA_AUDIO_OUTPUT) y:"
+echo "Luego edita .env (UDITO_AUDIO_INPUT / UDITO_AUDIO_OUTPUT) y:"
 echo "  ./UDITO"

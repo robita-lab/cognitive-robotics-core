@@ -31,7 +31,7 @@ SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 print("Embeddings OK")
 PY
 
-RAG_CFG="${ROBITA_RAG_CONFIG:-$ROOT/01_SERVICES/rag-engine/config/rag_config.jetson.json}"
+RAG_CFG="${UDITO_RAG_CONFIG:-$ROOT/01_SERVICES/rag-engine/config/rag_config.jetson.json}"
 BACKEND="$("$VENV_PY" -c "import json; print(json.load(open('$RAG_CFG')).get('llm',{}).get('backend','').lower())" 2>/dev/null || echo tinyllama)"
 if [[ "$BACKEND" == "none" || "$BACKEND" == "off" || "$BACKEND" == "disabled" ]]; then
   echo "==> TinyLlama omitido (rag_config backend=$BACKEND — ahorro RAM en Jetson)"
@@ -47,7 +47,7 @@ PY
 fi
 
 echo "==> Pre-indexando RAG..."
-export ROBITA_KNOWLEDGE_CORE="${ROBITA_KNOWLEDGE_CORE:-$ROOT/04_KNOWLEDGE_CORE}"
+export UDITO_KNOWLEDGE_CORE="${UDITO_KNOWLEDGE_CORE:-$ROOT/04_KNOWLEDGE_CORE}"
 "$VENV_PY" <<PY
 import os, sys
 from pathlib import Path

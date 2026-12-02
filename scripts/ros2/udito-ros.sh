@@ -9,7 +9,7 @@
 set -eo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-export ROBITA_ROOT="$ROOT"
+export UDITO_ROOT="$ROOT"
 WS="$ROOT/05_ROS2/ros2_ws"
 
 # 1) ROS 2
@@ -47,6 +47,6 @@ source install/setup.bash
 
 # 4) Lanzar
 export PYTHONPATH="$VENV_SP:${PYTHONPATH:-}"
-export ROBITA_ROS2_SPEECH=0
+export UDITO_ROS2_SPEECH=0
 export DISPLAY="${DISPLAY:-:0}"
 exec ros2 launch central_control udito_voice.launch.py "${ARGS[@]}"

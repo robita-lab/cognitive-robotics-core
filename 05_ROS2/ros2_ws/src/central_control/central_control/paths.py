@@ -10,11 +10,11 @@ import os
 import sys
 from pathlib import Path
 
-DEFAULT_ROOT = Path("/opt/cognitive-robotics-core")
+#DEFAULT_ROOT = Path("/opt/cognitive-robotics-core")
 
 
 def repo_root() -> Path:
-    env = os.getenv("ROBITA_ROOT")
+    env = os.getenv("UDITO_ROOT")
     if env:
         return Path(env).resolve()
     for p in Path(__file__).resolve().parents:

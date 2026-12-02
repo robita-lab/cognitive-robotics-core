@@ -29,7 +29,7 @@ Modo servidor / online archivado en [`../_archive/modo-online/`](../_archive/mod
 ```bash
 ./scripts/setup/venv.sh
 ./scripts/setup/install_onnx_pc.sh       # NO usar install_onnx_jetson.sh en PC
-export ROBITA_WAKEWORD_CONFIG=config/wakeword.pc.json
+export UDITO_WAKEWORD_CONFIG=config/wakeword.pc.json
 ```
 
 Ver `01_SERVICES/wakeword-engine/config/README.md` (Jetson vs PC).
@@ -46,14 +46,14 @@ Ver `01_SERVICES/wakeword-engine/config/README.md` (Jetson vs PC).
 
 | Carpeta | Contenido |
 |---------|-----------|
-| `udito/` | Arranque y audio del robot |
+| `start/` | Arranque y audio del robot |
 | `setup/` | venv, Piper, wakeword, modelos |
 | `ros2/` | Listeners opcionales |
-| `dev/` | Sincronizar a Jetson |
+| `test/` | Sincronizar a Jetson |
 | `lib/` | **No ejecutar** — cadena interna de `./UDITO` |
 
 Cadena interna:
-
+Por ejemplo, para la Jetson:
 ```
 ./UDITO → udito/start.sh → lib/prepare-pipeline.sh → udito/run-standalone.sh
 ```

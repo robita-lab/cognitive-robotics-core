@@ -14,8 +14,8 @@ _ensure_venv() {
   fi
   echo "==> python3-venv no disponible; creando .venv con get-pip..."
   python3 -m venv --without-pip "$VENV"
-  curl -fsSL https://bootstrap.pypa.io/get-pip.py -o /tmp/robita-get-pip.py
-  "$VENV/bin/python" /tmp/robita-get-pip.py
+  curl -fsSL https://bootstrap.pypa.io/get-pip.py -o /tmp/UDITO-get-pip.py
+  "$VENV/bin/python" /tmp/UDITO-get-pip.py
 }
 
 _ensure_venv

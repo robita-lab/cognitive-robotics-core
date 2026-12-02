@@ -44,11 +44,13 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
-DEFAULT_ROOT = Path("/opt/cognitive-robotics-core")
+# Esta definicion tiene que ir a la definición de servicio
+# export UDITO_ROOT = ... [ruta donde esta el repo]
+#DEFAULT_ROOT = Path("/opt/cognitive-robotics-core")
 
 
 def _repo_root() -> Path:
-    env = os.environ.get("ROBITA_ROOT")
+    env = os.environ.get("UDITO_ROOT")
     if env:
         return Path(env)
     for p in Path(__file__).resolve().parents:
@@ -94,10 +96,10 @@ def _prepare_environment(root: Path) -> Path:
             "OPENBLAS_NUM_THREADS": "1",
             "MKL_NUM_THREADS": "1",
             "TOKENIZERS_PARALLELISM": "false",
-            "ROBITA_LOW_MEMORY": "1",
-            "ROBITA_RELEASE_MODELS": "1",
+            "UDITO_LOW_MEMORY": "1",
+            "UDITO_RELEASE_MODELS": "1",
             "WHISPER_MODEL": "tiny",
-            "ROBITA_RAG_CONFIG": str(root / "01_SERVICES/rag-engine/config/rag_config.jetson.json"),
+            "UDITO_RAG_CONFIG": str(root / "01_SERVICES/rag-engine/config/rag_config.jetson.json"),
             "HF_HOME": str(root / "data/huggingface"),
         }
         for key, val in jetson.items():
@@ -106,8 +108,8 @@ def _prepare_environment(root: Path) -> Path:
         if (cudnn8 / "libcudnn.so.8").is_file():
             os.environ["LD_LIBRARY_PATH"] = f"{cudnn8}:{os.environ.get('LD_LIBRARY_PATH', '')}".rstrip(":")
 
-    os.environ["ROBITA_ROOT"] = str(root)
-    os.environ["ROBITA_ROS2_SPEECH"] = "0"  # la voz la publica el nodo TTS, sin nodos paralelos
+    os.environ["UDITO_ROOT"] = str(root)
+    os.environ["UDITO_ROS2_SPEECH"] = "0"  # la voz la publica el nodo TTS, sin nodos paralelos
     os.environ.setdefault("DISPLAY", ":0")
 
     site = sorted(glob.glob(str(root / ".venv/lib/python3*/site-packages")))
@@ -178,9 +180,9 @@ def generate_launch_description():
         ExecuteProcess(
             cmd=[str(face_python), str(root / "01_SERVICES/voice-face-engine/udito_face.py"), "--wakeword"],
             additional_env={
-                "ROBITA_SPEECH_EVENT_FILE": os.environ.get("ROBITA_SPEECH_EVENT_FILE", "/tmp/udito_speech_out.json"),
-                "ROBITA_WAKEWORD_EVENT_FILE": os.environ.get("ROBITA_WAKEWORD_EVENT_FILE", "/tmp/udito_wakeword.json"),
-                "ROBITA_FACE_BACKEND": os.environ.get("ROBITA_FACE_BACKEND", "sim"),
+                "UDITO_SPEECH_EVENT_FILE": os.environ.get("UDITO_SPEECH_EVENT_FILE", "/tmp/udito_speech_out.json"),
+                "UDITO_WAKEWORD_EVENT_FILE": os.environ.get("UDITO_WAKEWORD_EVENT_FILE", "/tmp/udito_wakeword.json"),
+                "UDITO_FACE_BACKEND": os.environ.get("UDITO_FACE_BACKEND", "sim"),
             },
             condition=IfCondition(arg("face")), output="screen"),
     ])

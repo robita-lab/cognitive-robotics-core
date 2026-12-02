@@ -10,7 +10,7 @@ import os
 import queue
 import threading
 
-os.environ.setdefault("ROBITA_ROS2_SPEECH", "0")  # publicamos nosotros, sin nodos paralelos
+os.environ.setdefault("UDITO_ROS2_SPEECH", "0")  # publicamos nosotros, sin nodos paralelos
 
 import rclpy  # noqa: E402
 from rclpy.node import Node  # noqa: E402
@@ -31,7 +31,7 @@ class TtsNode(Node):
         self._speech = udito_speech
         self._play_raw = robot_common.play_wav_bytes
         cfg = os.getenv(
-            "ROBITA_TTS_CONFIG", str(SERVICES / "tts-engine" / "config" / "tts_config.json")
+            "UDITO_TTS_CONFIG", str(SERVICES / "tts-engine" / "config" / "tts_config.json")
         )
         self.tts = PiperTTS(config_path=cfg)
         # Volumen guardado en la pantalla de audio (software + hardware si se puede)

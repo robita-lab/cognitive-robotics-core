@@ -1,12 +1,38 @@
-# Arquitectura híbrida - UDITO
+# UDITO: Software del Grupo de Investigación ROBITA-LAB para el control de Robots Sociales y Agentes Interactivos.
 
-Asistente por voz del robot social **UDITO** (ROBITA-lab, UDIT) integrado en **ROS 2 Humble**. Rama: `feature/ros2-voice-orchestrator`.
+## Implementación de una arquitectura de control para Robots Sociales para Interacción Humano-Robot
+
+Este repositorio contiene la programación pertinente para implementar una Arquitectura de Control que permita a los Robots Sociales interactuar con el ser humano de igual a igual.
+
+Esta implementación software está integrada en [ROS2](https://docs.ros.org/en/humble/), y funciona, de forma general, para diversas máquinas que configuran robots y agentes virtuales.
+
+## ROBOTS
+### KINARA Robot Social (antiguo UDITO) 
+Robot Social móvil que cuenta con la siguiente arquitectura Hardware:
+- Base: con dos ruedas y motores brushless + driver + arduino
+- Sonido: tarjeta ReSpeaker version 
+- Controlador: miniPC
+- Cabeza: cuello de 3GDL (servos) + ojos mediante matrices LED-RBG-indexables + Arduino
+- Sistema de alimentación: Batería 36-40V + Sistema de Carga + Reguladores 19V (para miniPC) 5V (para cabeza)
+
+Posibles nombres:
+ - KINARA: guia
+ - IMAINI: confianza
+ - TUMAINI: esperanza
+
+## HARDWARE. Dispositivos de control
+Para cada dispositivo se define un valor de la variable de entorno `DEVIDE_ID`. Esta variable se implementa tanto en el servicio UDITO (ver más adelante), como en el ficheo `.bashrc`
+
+| Dispositivo | DEVICE_ID | DEVICE_PATH |  Características | ROBOT |
+|-------------|-----------|-----------------|-------|
+| **Mini PC** | MINI_PC | `/home/udito/src/cognitive-robotics-core/03_ADAPTERS/kinara-social-robot/devices/MiniPC`| Lenovo 4Gb-RAM Ubuntu G3220T @ 2.60GHz | KINARA |
+| **Jetson Nano Orin** | JETSON | ... | KINARA |
+
+...
+
+## Arquitectura híbrida - UDITO
 
 ![Arquitectura híbrida - UDITO](docs/Arquitectura_hibrida_UDITO_v2.png)
-
----
-
-## 1. ¿Qué es la arquitectura híbrida?
 
 Es la evolución del modelo **3T** (*Three-Tier*: deliberativa, ejecutiva y reactiva) acordada en el
 documento de consenso del equipo (`docs/ARQUITECTURA_CONSENSO.md`, rama `feature/architecture-consensus`, D14).
@@ -27,7 +53,44 @@ seguridad impuesta por construcción, modos de funcionamiento y trazas para eval
 **C** modos y salud (COMPLETO / LOCAL / DEGRADADO / SEGURO) · **D** observabilidad (trazas, rosbag2).
 
 **Reglas:** una sola fuente de órdenes por actuador · la seguridad no depende del comportamiento ·
-el deliberativo propone y el ejecutivo dispone · contratos tipados en `robita_interfaces` · todo lo nuestro en Python.
+el deliberativo propone y el ejecutivo dispone · contratos tipados en `robita_interfaces` · todo lo nuestro en Python. 
+
+---
+
+## Estructura del repositorio
+
+La estructura del proyecto es como sigue:
+```
+├── 01_SERVICES/          # Servicios que ofrece el robot/agente. Ejm: wakeword, STT, TTS, RAG (librerías locales)
+│   └── llm-engine/       # LLM conversacional (HTTP, opcional — ROBITA_LLM_URL)
+├── 03_ADAPTERS/   # Software específico de un robot o computador. Ejm: udito_standalone.py, robot_common.py
+├── 04_KNOWLEDGE_CORE/    # textos + PDFs RAG
+├── 05_ROS2/              # Implementación de packetes en ROS2, dentro del ros_ws
+│   └── launch/       # donde residen los ``launchers`` o ficheros principales de ejecución.
+│   └── log/       # Carpeta donde automáticamente se guardan todos los logs del sistema.
+│   └── ros_ws/       # WorkSpace del sistema. Implementación por paquetes
+├── docs              # Documentación sobre la arquitectura
+├── scripts           # Atajos de instalación y lanzamiento (el robot también arranca sin ellos) 
+├── data           # Datos del sistema, como datos del RAG, y también datos temporales.
+
+```
+
+La ruta a la copia local del repositorio se guarda en la variable de entorno `ROBITA_ROOT`, por ejemplo `ROBITA_ROOT = /home/udito/src/cognitive-robotics-core`
+
+## Normas de estilo
+
+- Documentación en castellano o inglés.
+- Nombre de carpetas y archivo siempre en inglés.
+- Carpetas principales en mayúsculas. Ejm: *01_SERVICE, 03_ADAPTERS*
+- Carpetas secundarias en minúsculas y con palabras separadas por guión "-". Ejm: *tts-engine*
+- Carpetas en *05_ROS2*: en minúsculas, con palabras separadas por guión bajo "_"
+- Ficheros: siempre en minúsculas y palabras separadas por guión bajo "_". Ejm: *body_example_node.py*
+
+## Integración con ROS2 - humble
+
+Seguir las instrucciones para [instalar](https://docs.ros.org/en/humble/) humble en el sistema. Hacer los [tutoriales](https://docs.ros.org/en/humble/Tutorials.html).
+
+La ruta donde se instala ROS2 será por defecto `/opt/ros/humble`
 
 | Concepto ROS 2 | Qué es | Analogía |
 |----------------|--------|----------|
@@ -36,140 +99,89 @@ el deliberativo propone y el ejecutivo dispone · contratos tipados en `robita_i
 | **Acción** | Encargo largo que informa de su avance y se puede cancelar | Un pedido con seguimiento |
 | **Lanzador** (`ros2 launch`) | Arranca varios nodos con sus opciones | El turno de apertura |
 
+
 ---
 
-## 2. Estructura del repositorio
+## Inicio y configuración inicial del sistema
+### Creación de un entorno virtual *.venv*
 
-| Carpeta | Qué contiene |
-|---------|--------------|
-| `01_SERVICES/` | **Motores** sin ROS: `stt-engine` (Whisper), `tts-engine` (Piper), `rag-engine`, `voice-face-engine` (voz con emociones, rostro y audio) |
-| `02_AGENTS_FACTORY/` | Agentes |
-| `03_ADAPTERS/` | **Instalación y configuración** de cada dispositivo que usa UDITO. Sin código ([README](03_ADAPTERS/README.md)) |
-| `04_KNOWLEDGE_CORE/` | **Conocimiento**: documentos, índices, grafos y respuestas fijas |
-| `05_ROS2/` | **Solo ROS 2.** UDITO son dos proyectos: `central_control` (C.C.) y `voice_skills` (oído y voz) |
-| `docs/` | Arquitectura |
-| `scripts/` | Atajos de instalación y lanzamiento (el robot también arranca sin ellos) |
+Ejecuta sctips/setup/venv.sh, esto genera una carpeta en el directorio raíz de la copia local: `$(UDITO_ROOT)`
+
+### Añadir variables de entorno en `-bashrc`
+
+```bash
+export DEVICE_ID=MINI_PC
+export UDITO_ROOT=/home/udito/src/cognitive-robotics-core
+export DEVICE_PATH=$UDITO_ROOT/03_ADAPTERS/kinara-social-robot/devices/MiniPC
+export _colcon_cd_root=/opt/ros/humble/
+
+source $UDITO_ROOT/.venv/bin/activate
+source /usr/share/colcon_cd/function/colcon_cd.sh
+source /opt/ros/humble/setup.bash
+source $UDITO_ROOT/$05_ROS2/ros2_ws/install/local_setup.bash
+source $UDITO_ROOT/$05_ROS2/ros2_ws/install/setup.bash
 
 ```
-cognitive-robotics-core/
-├── 03_ADAPTERS/UDITO_ROBOT_SOCIAL/Dispositivos/
-│   ├── Jetson_Orin_Nano/      # arranque/ (hardware al iniciar Ubuntu) · entorno_ros2/ · COMPONENTES.md
-│   ├── MiniPC/                # ejecutivo BT, Nav2, seguridad, grabación
-│   ├── Arduino_Ruedas/        # firmware/ de la base
-│   ├── Arduino_Cuello/        # cuello y ojos
-│   ├── Servidor_Laboratorio/  # LLM grande y RAG completo
-│   └── Raspberry/             # reservado
-├── 01_SERVICES/voice-face-engine/   # voz con emociones, rostro y audio (sin ROS)
-├── 05_ROS2/ros2_ws/src/
-│   ├── central_control/       # C.C.: udito_cc_node · intents · console · body_example · cognitive
-│   │   ├── config/intents.yaml        # las 20 órdenes
-│   │   └── launch/udito_voice.launch.py
-│   └── voice_skills/          # oído y voz: stt_node · tts_node
-└── scripts/ros2/udito-ros.sh  # atajo `robot`
+
+### Configuración del sistema como un servicio Linux:
+
+Cada *device* debe corresponer con una subcarpeta dentro de `UDITO_ROOT/03_ADAPTERS/...` Dentro de esta subcarpeta debe existir un ficher *.env* donde se definen variables de entorno necesarias para ese *device*.
+
+En cada *device* implementar un servicio, que incluya:
+- La variable **DEVICE_PATH=[RUTA_A_03_ADAPTERS_DEVICE]**, por ejemplo '''/home/udito/src/cognitive-robotics-core/03_ADAPTERS/UDITO_ROBOT_SOCIAL/'''
+- Ruta al launch principal **udito.launch**
+
+Sirva de ejemplo [udito.service.example](./udito.service.example)
+
 ```
+sudo nano /etc/systemd/system/udito.service
+
+[Unit]
+Descripton = ROS 2 launch del sistema robótico
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=UDITO
+Group=UDITO
+Environment="DEVICE_PATH=/home/udito/src/cognitive-robotics-core/03_ADAPTERS/UDITO_ROBOT_SOCIAL/Devices/MiniPC"
+EnvironmentFile= [DEVICE_PATH]/.env
+ExecStart=/bin/bash -c 'source /opt/humble/setup.bash && source /home/udito/src/coginitive-robotics-core/05_ROS2/ros2_ws/install/setup.bash && & ros2 launch udito.launch.py'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+Esto permite el acceso al fichero *.env* donde están todas las variables de entorno del dispositivo o *device*
+
+### 2.- El servicio lanza el arranque del sistema
+Esto está configurado en el campo *ExecStart* del servidio configurado, y apunta al fichero *launch* principal: [**udito.launch**](./05_ROS2/ros2_ws/src/udito_main/launch/udito.launch.py) que es parte del proyecto ROS2 **udito_main**
+
+Esto es equivalente a hacer en un terminal:
+
+```bash
+ros2 launch udit.launch
+```
+
+Entre otras cosas, este fichero *launcher* lee las varialbes de arranque definidas en el ficher *.env* del dispositivo.
 
 ---
 
 ## 3. Instalación en la Jetson
 
 Paso a paso en [`03_ADAPTERS/UDITO_ROBOT_SOCIAL/Dispositivos/Jetson_Orin_Nano/README.md`](03_ADAPTERS/UDITO_ROBOT_SOCIAL/Dispositivos/Jetson_Orin_Nano/README.md).
-Ruta del repo: **`/opt/cognitive-robotics-core`**.
+Ruta del repo: **`UDITO_ROOT = /opt/cognitive-robotics-core`**.
 
 Los ajustes de hardware (frecuencias al máximo, ReSpeaker reservado para el robot, snap en pausa) se aplican
 **solos al iniciar Ubuntu**; no hace falta ejecutarlos antes de arrancar el robot.
 
----
-
-## 4. Cómo usar
-
-### 4.1 Configurar el audio (una vez)
-
-```bash
-cd /opt/cognitive-robotics-core && ./scripts/udito/audio.sh
-```
-
-### 4.2 Arrancar el robot
-
-```bash
-ros2 launch central_control udito_voice.launch.py      # nativo ROS 2
-robot                                           # atajo: cierra instancias anteriores y compila si hace falta
-```
-
-En la **Consola UDITO**: pulsa **ENCENDER**, mantén **MANTÉN PARA HABLAR** (o la barra espaciadora), di la orden y suelta.
-También puedes hacer clic en una orden o escribir en **«Haz que diga»** con expresiones: `[feliz] ¡Hola! [sorpresa] ¿En serio?`.
-
-Opciones del lanzador y variables de entorno: [README de `central_control`](05_ROS2/ros2_ws/src/central_control/README.md).
-
-### 4.3 Probar sin voz
-
-```bash
-ros2 topic pub --once /udito/stt/text std_msgs/String "{data: sigueme}"
-ros2 topic echo /udito/intent
-```
-
----
-
-## 5. Estado y siguientes fases (consenso §6)
-
-| Fase | Contenido | Estado |
-|------|-----------|--------|
-| Módulo 1 | Órdenes por voz, consola, frases con expresión, boca sincronizada | ✅ Funciona en la Jetson (STT ≈ 1,5 s) |
-| F1 | `robita_interfaces` (`Utterance`, `TurnTrace`, `Think`), seta de emergencia, `twist_mux`, medir memoria | Pendiente |
-| F2 | Ejecutivo `py_trees_ros` (el catálogo `intents.yaml` como selector) y `cognitive` con `Think` | Pendiente |
-| F3–F5 | Datos y red (WireGuard, MCAP), modelo del mundo y modos, Jazzy | Pendiente |
-
----
-
-## 6. Órdenes disponibles
-
-| # | Orden | Hace | Cuerpo |
-|---|-------|------|--------|
-| 1 | hola | Saluda | |
-| 2 | cómo te llamas | Se presenta | |
-| 3 | cuéntame un chiste | Chiste + risa | |
-| 4 | ríete | Risa | |
-| 5 | sonríe | Cara feliz | |
-| 6 | ponte triste | Cara triste | |
-| 7 | sorpréndete | Cara de sorpresa | |
-| 8 | guiña un ojo | Guiño | |
-| 9 | mueve los ojos | Ciclo de expresiones | |
-| 10 | duérmete | Cara dormida | |
-| 11 | mira a la izquierda | Gira el cuello | `look` |
-| 12 | mira a la derecha | Gira el cuello | `look` |
-| 13 | asiente | Gesto «sí» | `head_gesture` |
-| 14 | niega | Gesto «no» | `head_gesture` |
-| 15 | sígueme | Seguimiento | `follow` |
-| 16 | para / quieto | Se detiene | `stop` |
-| 17 | ven aquí | Se acerca | `go_to` |
-| 18 | da una vuelta | Gira 360° | `rotate` |
-| 19 | qué hora es | Dice la hora | |
-| 20 | dato curioso | Dato curioso | |
-
-### Añadir una orden
-
-1. Añade un bloque en `05_ROS2/ros2_ws/src/central_control/config/intents.yaml` (`id`, `label`, `phrases`, `say`, `face` y, si mueve el cuerpo, `body`).
-2. Si tiene `body`, añade su `name` al orquestador del cuerpo.
-3. Reinicia con ``robot --build``. No hace falta tocar código.
 
 ---
 
 
-## 7. Voz del robot
-
-Archivo: `01_SERVICES/tts-engine/config/tts_config.json`
-
-| Parámetro | Valor actual | Para qué sirve |
-|-----------|--------------|----------------|
-| `voice_model` | `es_ES-davefx-medium.onnx` | La voz (archivos en `tts-engine/piper/voices/`) |
-| `length_scale` | `1.0` | Velocidad (menor = más rápido) |
-| `noise_scale` | `0.667` | Expresividad de la entonación |
-| `noise_w` | `0.8` | Variación del ritmo |
-| `sentence_silence` | `0.3` | Pausa entre frases (segundos) |
-
----
-
-
-## 8. Red y acceso remoto
+## Red y acceso remoto
 
 | Interfaz | IP fija | Uso |
 |----------|---------|-----|
@@ -182,24 +194,15 @@ ssh udito@10.8.0.132        # desde un PC del mismo segmento (10.8.0.x)
 
 NoMachine: puerto `4000`. La red de la universidad bloquea el tráfico entre segmentos distintos.
 
----
+WiFi del Laboratorio de ROBITA :
+SSID: `ROBITA-LAB`
+Passwd: (ver parte inferior del módem)
 
-
-## 9. Problemas frecuentes
-
-| Síntoma | Causa | Solución |
-|---------|-------|----------|
-| STT muy lento (>10 s) | El servicio de arranque no está activo | `systemctl is-active udito-jetson-arranque.service` (ver `Jetson_Orin_Nano/arranque`) |
-| Sin sonido, «Device or resource busy» | PulseAudio tiene el ReSpeaker | Regla udev de `Jetson_Orin_Nano/arranque` instalada y reinicio |
-| `ros2: command not found` | Entorno ROS 2 no instalado para todos | `Jetson_Orin_Nano/entorno_ros2` |
-| `Package 'central_control' not found` | Paquete sin compilar | `cd 05_ROS2/ros2_ws && colcon build --packages-select central_control voice_skills --symlink-install` |
-| `Exec format error` en Piper | Binario de PC en vez de ARM | `./scripts/setup/piper-jetson.sh` |
-| Respuestas duplicadas | Dos instancias corriendo | Arrancar con `robot`, que cierra las anteriores |
+Solamente las máquinas con MACs registradas pueden conectarse.
 
 ---
 
-## 10. Flujo de trabajo Git
+## Flujo de trabajo Git
 
 Ver [`GIT-FLOW.md`](GIT-FLOW.md). Trabajo en `feature/ros2-voice-orchestrator` → Pull Request a `develop` tras aprobación.
 
-**Autor:** Danilo Guevara — ROBITA-lab, UDIT.

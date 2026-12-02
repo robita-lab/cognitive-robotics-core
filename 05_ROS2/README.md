@@ -17,15 +17,46 @@ En **05_ROS2** solamente debe subirse código exclusivo de ROS2. Dentro de este 
 - launch: esta carpeta implementa los ficheros que lanzan nodos ROS. se divide en subcarpetas por cada **agente** del sistema (udito, web-admisiones, etc)
 - log: puede incluirse o no en el repositorio. Aquí es donde vuelcan los logs la ejecución de los distintos nodos ROS.
 - ros2_ws: este es el workspace de ROS, esto es, donde se debe implementar cada proyecto de ROS. Cada proyecto de ROS estará en una carpeta.
->IMPORTANTE: los proyectos de ROS deben ser carpetas que estén dentro de ros2_ws/src y no directamente en ros2_ws.
 
-Para compilar los proyectos de ROS, se utiliza **colcon**. Más información en:
-https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html
+**IMPORTANTE: los proyectos de ROS deben ser carpetas que estén dentro de ros2_ws/src y no directamente en ros2_ws**
+
+# Interfaces de UDITO:
+## Topics (msg)
+...
+## Servicios (srv)
+...
+
+# Notas sobre cómo funcionar con ROS2
+## Create a new interfaces
+ros2 pkg create --build-type ament_cmake --license Apache-2.0 tutorial_interfaces
+
+## make clean colcon
+rm -rf build install log
+colcon build --cmake-clean-cache --symlink-install
+source install/setup.bash
+
+## lanzar un nodo
+ros2 launch <nombre-paquete> <nombre fichero .launch>
+
+## Nomenclaturas:
+- foo_server, para cualquier servidor
+- foo_behavior, servidores que comparten mensajes Behavior.srv, y son secuenciados
 
 
+## Navegacion SLAM y mapas
+ros2 launch robot_base_nav bringup.launch.py serial_port:=/dev/ttyACM0
 
-## TODOs
+ros2 launch robot_base_nav slam.launch.py
 
-- Generar variables de entorno como alguna tipo **PATH_COGNITIVE_ROBOTICS_CORE**, que sea utilizada por el código para poder acceder a ficheros y clases de una carpeta a otra, y sea válido para distinas máquinas, en local.
+ros2 launch robot_base_nav navigation.launch.py
 
+## Teleoperación
+sudo apt install ros-humble-teleop-twist-keyboard -y
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
+## Testear topics de la base del robot (odometria y medidas del Lidar):
+ros2 topic hz /odom
+ros2 topic hz /ldlidar_node/scan
+
+## Guardar mapa:
+ros2 run nav2_map_server map_saver_cli -f ~/mi_mapa

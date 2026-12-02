@@ -104,7 +104,7 @@ class SttNode(Node):
 
         rc = self.rc
         dev = rc.audio_input_device()
-        src = os.getenv("ROBITA_PULSE_SOURCE", "").strip()
+        src = os.getenv("UDITO_PULSE_SOURCE", "").strip()
         if dev == "pulse" and src:
             subprocess.run(["pactl", "set-default-source", src], capture_output=True)
         rate = rc.input_device_sample_rate(dev, 16000)

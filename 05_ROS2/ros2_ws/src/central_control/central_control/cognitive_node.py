@@ -52,7 +52,7 @@ class CognitiveNode(Node):
                 os.chdir(SERVICES / "rag-engine")
                 self.rag = RAGSystem(
                     config_path=os.getenv(
-                        "ROBITA_RAG_CONFIG",
+                        "UDITO_RAG_CONFIG",
                         str(SERVICES / "rag-engine" / "config" / "rag_config.json"),
                     ),
                     settings_path=str(SERVICES / "rag-engine" / "config" / "settings.json"),

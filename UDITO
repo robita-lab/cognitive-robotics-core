@@ -1,3 +1,20 @@
 #!/usr/bin/env bash
 # Atajo desde la raíz del proyecto → Principal UDITO (offline).
-exec "$(cd "$(dirname "$0")" && pwd)/scripts/udito/start.sh" "$@"
+
+DEVICE_ID="${DEVICE_ID:JETSON}"
+
+case "$DEVICE_ID" in
+    MINI_PC)
+        echo "Lanzando UDITO para la MINI_PC"
+        exec "$(cd "$(dirname "$0")" && pwd)/scripts/start/minipc-start.sh" "$@"
+
+        ;;
+    JETSON)
+        echo "Lanzando UDITO para la JETSON"
+        exec "$(cd "$(dirname "$0")" && pwd)/scripts/start/jetson-start.sh" "$@"
+        ;;
+    *)
+        echo "Valor no válido para DEVICE_ID: '$DEVICE_ID' (usa dev, prod o test)" >&2
+        exit 1
+        ;;
+esac

@@ -1,4 +1,4 @@
-"""Arquitectura híbrida - UDITO · Consola del operador (nodo ROS 2), estilo robot ROBITA-LAB.
+"""Arquitectura híbrida - UDITO · Consola del operador (nodo ROS 2), estilo robot UDITO-LAB.
 
 Dibuja el robot completo: cara animada en el visor, órdenes en la pantalla del pecho
 y ruedas que giran cuando el C.C. envía una orden de movimiento al cuerpo.
