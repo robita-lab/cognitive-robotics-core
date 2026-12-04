@@ -1,6 +1,12 @@
 # Arquitectura UDITO — documento de consenso
 
-**Estado:** v1.1 · D1–D13 y D17 aceptadas; D14–D16, D18 y D19 pendientes · **Fecha:** 2026-10-13 · **Redacta:** Luis Peña
+**Estado:** v1.2 · **CERRADO** (2026-11-22) · D1–D13 y D17 aceptadas; D14–D16, D18 y D19 sin decisión formal · **Fecha:** 2026-10-13 · **Redacta:** Luis Peña
+
+> **Cierre (2026-11-22).** La votación no recibió votos y solo Danilo respondió (D14 y D16, §7).
+> Se cierra el documento: la arquitectura queda **como está definida en el repositorio** y se trabaja
+> sobre lo que hay en `develop`. D14–D16, D18 y D19 no se reabren salvo que el equipo lo pida.
+> El documento se conserva como registro de las opciones evaluadas.
+
 **Rama:** `feature/architecture-consensus`
 **Fuentes revisadas:** `develop` @ `37816c2`, `origin/feature/ros2-voice-orchestrator` @ `9074f6a` (Danilo),
 `docs/Arquitectura en capas-ROBITA_LAB.jpg` (arquitectura v2), `01_SERVICES/llm-engine/ARCHITECTURE.md`,
@@ -22,6 +28,7 @@ y la propuesta de datos recibida (rosbag / DuckDB / Zenoh / InfluxDB / Grafana /
 | v0 | 2026-10-13 | Borrador inicial: D1–D13. |
 | v1 | 2026-10-13 | Respuestas del equipo incorporadas. El modelo 3T se sustituye por una **arquitectura híbrida propia** (§4, D14). Nuevas D15–D19: red y seguridad, motor de BT, grabación sin NVMe, activación sin wakeword y migración a Jazzy. Interfaces renombradas a `robita_interfaces`. |
 | v1.1 | 2026-10-13 | SSD en el Mini PC y compra de NVMe → D17 aceptada. Seta de emergencia por instalar → condición previa para el movimiento autónomo. **D16 rehecha**: qué controla el BT, rendimiento medido y **py_trees en lugar de BT.CPP**, con la lista de qué va en C++ y qué en Python. |
+| v1.2 | 2026-11-22 | **Documento cerrado.** Sin votos del equipo; la arquitectura queda como está en el repositorio. Quedan sin decisión formal D14–D16, D18 y D19 (Danilo respondió a D14 y D16 con condiciones, §7). |
 
 ---
 
